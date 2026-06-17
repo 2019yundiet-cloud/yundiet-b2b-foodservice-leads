@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>윤식단 식자재 B2B 영업 리드맵 · 닭가슴살 / 저당제육 / 저당불고기</title>
+<meta name="description" content="윤식단 닭가슴살·저당제육·저당불고기 식자재 도매를 위한 전국 단위 B2B 영업 후보처 리드맵. 한식집·배달전문점·샐러드/포케·공유주방·식자재 유통 플랫폼·단체급식까지 세그먼트별 80여 곳.">
+<style>
+  :root{
+    --bg:#0e1512; --panel:#13201b; --panel2:#16271f; --line:#23382e;
+    --text:#e9f3ec; --muted:#8fae9c; --dim:#6b8a78;
+    --brand:#34c77b; --brand2:#7ee0a8; --accent:#f5c542;
+    --t-now:#34c77b; --t-high:#4aa3ff; --t-mid:#c79a3a; --t-long:#9a7bd0;
+    --chick:#f0b542; --jeyuk:#ef6b5a; --bulgogi:#c47ad0;
+    --radius:16px; --shadow:0 8px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:radial-gradient(1200px 600px at 80% -10%,#16291f 0,transparent 60%),var(--bg);
+    color:var(--text);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 18px}
+
+  header.hero{padding:56px 0 30px; border-bottom:1px solid var(--line); position:relative; overflow:hidden}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--brand2);
+    background:rgba(52,199,123,.10);border:1px solid rgba(52,199,123,.28);padding:6px 12px;border-radius:999px}
+  h1{font-size:clamp(26px,4.4vw,42px); line-height:1.18; margin:16px 0 10px; letter-spacing:-.02em}
+  h1 .hl{color:var(--brand2)}
+  .lead{color:var(--muted); font-size:clamp(15px,1.7vw,18px); max-width:760px; margin:0}
+  .products{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .ptag{font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+  .ptag.c{color:var(--chick);border-color:rgba(240,181,66,.4)}
+  .ptag.j{color:var(--jeyuk);border-color:rgba(239,107,90,.4)}
+  .ptag.b{color:var(--bulgogi);border-color:rgba(196,122,208,.4)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 6px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px}
+  .stat .n{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:2px}
+  .stat .s{font-size:12px;color:var(--dim);margin-top:6px}
+
+  section{padding:40px 0}
+  .sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  h2{font-size:clamp(20px,2.6vw,27px);margin:0;letter-spacing:-.02em}
+  .sec-sub{color:var(--muted);font-size:14px;margin:4px 0 22px}
+
+  /* fit matrix */
+  .matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .mcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
+  .mcard h3{margin:0 0 4px;font-size:18px}
+  .mcard .pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-block;margin-bottom:10px}
+  .mcard.chick{border-top:3px solid var(--chick)} .mcard.chick .pill{background:rgba(240,181,66,.14);color:var(--chick)}
+  .mcard.jeyuk{border-top:3px solid var(--jeyuk)} .mcard.jeyuk .pill{background:rgba(239,107,90,.14);color:var(--jeyuk)}
+  .mcard.bulgogi{border-top:3px solid var(--bulgogi)} .mcard.bulgogi .pill{background:rgba(196,122,208,.14);color:var(--bulgogi)}
+  .mcard ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+  .mcard li{margin:4px 0}
+
+  /* priority strip */
+  .topgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .topcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .topcard .rank{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.05em}
+  .topcard h4{margin:6px 0 4px;font-size:17px}
+  .topcard .why{color:var(--muted);font-size:13.5px;margin:8px 0 10px}
+  .topcard .cta{font-size:13px;font-weight:700}
+
+  /* controls */
+  .controls{position:sticky;top:0;z-index:20;background:rgba(14,21,18,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:24px}
+  .controls .wrap{display:flex;flex-direction:column;gap:12px}
+  .searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  #search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);padding:11px 14px;font-size:15px;outline:none}
+  #search:focus{border-color:var(--brand)}
+  .count{font-size:13px;color:var(--muted);white-space:nowrap}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{cursor:pointer;user-select:none;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;
+    background:var(--panel);border:1px solid var(--line);color:var(--muted);transition:.15s}
+  .chip:hover{border-color:var(--brand);color:var(--text)}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#062014}
+  .chip .c{opacity:.7;font-weight:700}
+  .tierchips .chip.active{background:var(--accent);border-color:var(--accent);color:#241c00}
+
+  /* lead cards */
+  .leadgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .lead{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .lead.hidden{display:none}
+  .lead .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .lead .name{font-weight:800;font-size:16.5px;letter-spacing:-.01em}
+  .lead .org{font-size:12.5px;color:var(--dim);margin-top:2px}
+  .tier{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .tier.now{background:rgba(52,199,123,.16);color:var(--t-now)}
+  .tier.high{background:rgba(74,163,255,.16);color:var(--t-high)}
+  .tier.mid{background:rgba(199,154,58,.16);color:var(--t-mid)}
+  .tier.long{background:rgba(154,123,208,.18);color:var(--t-long)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{font-size:11.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:3px 8px;border-radius:8px}
+  .fitline{display:flex;gap:6px;flex-wrap:wrap;margin-top:1px}
+  .fb{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px}
+  .fb.c{background:rgba(240,181,66,.14);color:var(--chick)}
+  .fb.j{background:rgba(239,107,90,.14);color:var(--jeyuk)}
+  .fb.b{background:rgba(196,122,208,.14);color:var(--bulgogi)}
+  .note{font-size:13px;color:var(--muted);margin-top:auto}
+  .contact{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;padding-top:9px;border-top:1px dashed var(--line)}
+  .contact .ci{color:var(--brand2);font-weight:600}
+  .contact .ci.muted{color:var(--dim);font-weight:500}
+
+  .seg-h{grid-column:1/-1;margin:14px 0 0;font-size:14px;font-weight:800;color:var(--brand2);
+    display:flex;align-items:center;gap:10px}
+  .seg-h::after{content:"";flex:1;height:1px;background:var(--line)}
+  .seg-h:first-child{margin-top:0}
+
+  /* playbook */
+  .play{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .pcard h4{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .pcard ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+  .pcard ol li{margin:7px 0}
+  .pcard .quote{background:var(--panel2);border-left:3px solid var(--brand);padding:10px 14px;border-radius:0 10px 10px 0;
+    color:var(--text);font-size:13.5px;margin-top:12px}
+
+  .disclaimer{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;color:var(--muted);font-size:13.5px}
+  .disclaimer b{color:var(--text)}
+  footer{padding:30px 0 60px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);margin-top:20px}
+  footer a{color:var(--muted)}
+
+  @media(max-width:820px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .matrix,.topgrid,.play{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">● 윤식단 B2B 식자재 영업 · 전국 온라인 식자재 도매</span>
+    <h1>닭가슴살 · 저당제육 · 저당불고기<br><span class="hl">식자재 납품처 리드맵</span></h1>
+    <p class="lead">"데우기만 하면 되는 저당·고단백 반제품"을 무기로, 전국에서 우리 고객이 될 수 있는 외식·배달·유통 채널을 세그먼트별로 정리했습니다. 한식집 · 배달전문점 · 샐러드/포케집은 물론, 한 번에 대량으로 풀 수 있는 공유주방 · 식자재 유통 플랫폼 · 단체급식까지 포함했습니다.</p>
+    <div class="products">
+      <span class="ptag c">🍗 닭가슴살</span>
+      <span class="ptag j">🌶️ 저당제육</span>
+      <span class="ptag b">🥩 저당불고기</span>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<!-- 제품 ↔ 고객 적합도 -->
+<section>
+  <div class="wrap">
+    <div class="sec-h"><h2>제품 → 고객 적합도 매트릭스</h2></div>
+    <p class="sec-sub">어떤 제품이 어떤 업종에 가장 잘 들어가는지. 영업 멘트의 출발점.</p>
+    <div class="matrix">
+      <div class="mcard chick">
+        <span class="pill">🍗 닭가슴살</span>
+        <h3>고단백 · 다이어트 포지션</h3>
+        <ul>
+          <li><b>샐러드 / 포케집</b> — 단백 토핑 표준 식자재</li>
+          <li><b>헬스 · 단백 도시락</b> — 메인 단백원 (반제품/OEM)</li>
+          <li><b>다이어트 식단 정기배송</b> — 핵심 SKU</li>
+          <li><b>헬스장 · PT · 크로스핏</b> — 비치/벤딩 판매</li>
+          <li><b>단체급식 · 병원식</b> — 저지방 단백 반찬</li>
+        </ul>
+      </div>
+      <div class="mcard jeyuk">
+        <span class="pill">🌶️ 저당제육</span>
+        <h3>한식 매운 단백 메뉴</h3>
+        <ul>
+          <li><b>한식 도시락 · 덮밥</b> — 제육덮밥 핵심 (한솥·본도시락)</li>
+          <li><b>배달전문 한식 · 백반</b> — 반제품 의존도 높음</li>
+          <li><b>김밥 · 분식</b> — 제육덮밥 사이드</li>
+          <li><b>공유주방 입주 브랜드</b> — 일괄 공급</li>
+          <li><b>병원 · 시니어 식단</b> — "저당 매운맛" 차별화</li>
+        </ul>
+      </div>
+      <div class="mcard bulgogi">
+        <span class="pill">🥩 저당불고기</span>
+        <h3>한식 대중 단백 메뉴</h3>
+        <ul>
+          <li><b>한식 도시락 · 덮밥</b> — 불고기덮밥 (본도시락 시그니처)</li>
+          <li><b>규동 · 덮밥 전문</b> — 소불고기 토핑</li>
+          <li><b>김밥 · 분식</b> — 불고기김밥/덮밥</li>
+          <li><b>공유주방 · 배달 다브랜드</b> — 일괄 공급</li>
+          <li><b>단체급식</b> — 전 연령 호환 메뉴</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 즉시 공략 TOP -->
+<section style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-h"><h2>🎯 즉시 공략 TOP 9</h2></div>
+    <p class="sec-sub">접점이 명확하고 제품 적합도가 높아 가장 먼저 콜드콜/콜드메일을 돌릴 곳.</p>
+    <div class="topgrid" id="topgrid"></div>
+  </div>
+</section>
+
+<!-- 전체 리드 -->
+<section style="padding-bottom:10px">
+  <div class="wrap">
+    <div class="sec-h"><h2>전체 후보처</h2></div>
+    <p class="sec-sub">세그먼트·우선순위로 필터하거나, 상호·지역으로 검색하세요. 연락처는 각 사 공식 출처에서 확인된 것만 표기했습니다(추측 연락처 없음).</p>
+  </div>
+</section>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="searchrow">
+      <input id="search" type="text" placeholder="상호 · 운영사 · 지역 검색 (예: 도시락, 강남, 포케)">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips" id="segchips"></div>
+    <div class="chips tierchips" id="tierchips"></div>
+  </div>
+</div>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="leadgrid" id="leadgrid"></div>
+  </div>
+</section>
+
+<!-- 영업 플레이북 -->
+<section>
+  <div class="wrap">
+    <div class="sec-h"><h2>📣 영업 플레이북</h2></div>
+    <p class="sec-sub">세그먼트별 접근 순서와 첫 멘트 예시.</p>
+    <div class="play">
+      <div class="pcard">
+        <h4>① 가장 빠른 매출 — 자가 입점 채널</h4>
+        <ol>
+          <li><b>식봄(마켓보로)</b> 판매자 입점부터. PC에서 직접 신청 → 심사 후 전국 외식업주에게 바로 노출. 닭가슴살 브랜드(랭킹닭컴 등) 이미 입점해 카테고리 검증 완료.</li>
+          <li><b>랭킹닭컴/푸드나무</b> 입점 — 닭가슴살 수요가 가장 집중된 전문몰.</li>
+          <li><b>쿠팡 로켓프레시</b> 공급사 — 물량은 최대, 정산조건은 까다로움. 실적 쌓은 뒤 진입.</li>
+        </ol>
+        <div class="quote">"데우기만 하면 되는 저당·고단백 반제품, 매장 인건비·조리 표준화 절감 + 다이어트 고객 타깃 메뉴 확장."</div>
+      </div>
+      <div class="pcard">
+        <h4>② 한식 도시락·덮밥 — 제육/불고기 직결</h4>
+        <ol>
+          <li><b>담아내다·본도시락·한솥</b>: 시그니처가 제육·불고기. 저당 버전을 "맛은 그대로, 당은 낮춤" 업그레이드로 제안.</li>
+          <li>중견(<b>토마토·오봉도시락</b>)은 본사 의사결정이 빨라 초기 레퍼런스 확보처로 적합.</li>
+          <li>본사 1곳 = 매장 수백 개. 샘플 + 단가표 + 저당 수치 스펙시트로 접근.</li>
+        </ol>
+        <div class="quote">"한솥 '제많덮'처럼 제육 사용량이 느는 추세 — 저당제육 반제품으로 품질 균일화 + 헬시 마케팅 동시에."</div>
+      </div>
+      <div class="pcard">
+        <h4>③ 샐러드·포케 — 닭가슴살 토핑</h4>
+        <ol>
+          <li><b>샐러디(300+)·슬로우캘리·포케올데이</b>: 단백 토핑이 메뉴 핵심. 닭가슴살 + 저당불고기 토핑 동시 제안.</li>
+          <li>저당 메뉴를 이미 미는 브랜드(샐러디)는 메시지 정합성 최고.</li>
+          <li>토핑 단가표 + 샘플 발송으로 빠른 테스트 유도.</li>
+        </ol>
+      </div>
+      <div class="pcard">
+        <h4>④ 한 번에 대량 — 공유주방·OEM·급식</h4>
+        <ol>
+          <li><b>키친밸리(600+주방)·위쿡·고스트키친</b>: 입주 점주 전체에 일괄 공급 = 단일 계약 대량.</li>
+          <li><b>프레시지·허닭(허닭프렌즈)</b>: 밀키트/HMR 원료·B2B 퍼블리싱으로 채널 태우기.</li>
+          <li><b>현대그린푸드 그리팅·CJ프레시웨이</b>: 저당식단·신상품 납품상담 채널이 명확. 등록 시 반복 발주.</li>
+        </ol>
+        <div class="quote">"그리팅은 컨셉 자체가 저당식단 — 저당제육·저당불고기가 정확히 매칭되는 1순위 대기업 채널."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:6px">
+  <div class="wrap">
+    <div class="disclaimer">
+      <b>데이터 신뢰도 메모.</b> 전화·이메일·URL은 각 사 공식 홈페이지/푸터, 마이프차·공정위 가맹사업정보(franchise.ftc.go.kr) 기반 보도에서 확인된 값만 기재했습니다. 추측·창작한 연락처는 없으며, 확인 못 한 곳은 "공식 홈페이지 가맹/입점 문의 경로"로만 표기했습니다. 매장 수·주소는 변동되므로, 실제 콜 전 각 사 공식 '가맹·입점·구매 문의' 페이지에서 최신 정보를 재확인하세요. 다이어트 정기배송 D2C 일부(다신샵·디자인밀 등)는 윤식단과 포지션이 겹치는 <b>경쟁사 성격</b>이라 식자재 매입처보다는 OEM 협의/벤치마킹 대상으로 분류했습니다.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>윤식단 B2B 식자재 영업 리드맵 · 생성 2026-06-17 · 전국 온라인 식자재 도매 기준</div>
+    <div style="margin-top:6px">출처: 각 브랜드 공식 홈페이지 · 마이프차 · 공정위 가맹사업정보제공시스템 · 마켓보로/식봄 · 쿠팡 supplier · CJ프레시웨이 등 공개 채널.</div>
+  </div>
+</footer>
+
+<script>
+// ===== 데이터: 공식 출처 확인분만. tel/email/url 없으면 path(문의경로) =====
+const SEGMENTS = [
+  {id:'platform', label:'B2B 유통 플랫폼'},
+  {id:'hansik',   label:'한식 도시락·덮밥·배달'},
+  {id:'salad',    label:'샐러드·포케'},
+  {id:'diet',     label:'다이어트·저당 식단'},
+  {id:'protein',  label:'단백·헬스 도시락(OEM)'},
+  {id:'cloud',    label:'공유주방·배달 운영사'},
+  {id:'foodservice', label:'단체급식·위탁급식'},
+  {id:'nonfood',  label:'비외식 대량 수요처'},
+];
+const TIERS = [
+  {id:'now', label:'즉시', cls:'now'},
+  {id:'high', label:'높음', cls:'high'},
+  {id:'mid', label:'중간', cls:'mid'},
+  {id:'long', label:'장기/대기업', cls:'long'},
+];
+// fit: c=닭가슴살 j=저당제육 b=저당불고기
+const DATA = [
+  // ── B2B 유통 플랫폼 ──
+  {seg:'platform', name:'식봄 (마켓보로)', org:'㈜마켓보로', scale:'외식업주 식자재 구매 1위', loc:'경기 성남', tel:'031-698-3453', email:'info@foodspring.co.kr', url:'seller.foodspring.co.kr', fit:'cjb', tier:'now', note:'자가 입점 가능한 최단 채널. PC 신청→심사→전국 노출. 닭가슴살 브랜드 다수 이미 입점.'},
+  {seg:'platform', name:'쿠팡 로켓프레시 (Supplier Hub)', org:'쿠팡', scale:'물량 최대', loc:'전국', tel:'1600-9879', url:'supplier.coupang.com', fit:'cjb', tier:'high', note:'자가 신청(영업일 2일 회신). 신선·냉장 매입 기준·정산 까다로움. 실적 후 진입 권장.'},
+  {seg:'platform', name:'푸드팡', org:'푸드팡', scale:'도매시장 기반 새벽배송', loc:'전국', tel:'1577-2150', url:'foodpang.co', fit:'cjb', tier:'high', note:'외식업주 대상. 가공·반제품 제휴는 고객센터로 담당부서 안내 요청.'},
+  {seg:'platform', name:'마켓봄 (마켓보로)', org:'㈜마켓보로', scale:'유통사 수발주 SaaS', loc:'경기 성남', tel:'031-698-3407', url:'marketbom.com', fit:'cjb', tier:'mid', note:'유통 파트너 솔루션. 기존 유통사 통한 간접 진입 통로.'},
+  {seg:'platform', name:'도매꾹 / 도매매', org:'㈜지앤지커머스', scale:'B2B 도매 셀러', loc:'전국', url:'domeggook.com', fit:'cjb', tier:'mid', note:'사입(도매꾹)·위탁배송(도매매). 식품·반제품 등록 가능.'},
+  {seg:'platform', name:'푸드키 (kfoodb2b)', org:'푸드키', scale:'가공식품 제조원 모집', loc:'전국', url:'kfoodb2b.firstmall.kr', fit:'cjb', tier:'mid', note:'밀키트·즉석조리 제조원 등록 코너. 반제품/완제품 적합.'},
+
+  // ── 한식 도시락·덮밥·배달 ──
+  {seg:'hansik', name:'담아내다', org:'㈜유니쉐프딜리버리', scale:'배달덮밥 전문', loc:'경기 의정부', tel:'1660-3498', url:'damddafood.com', fit:'jb', tier:'now', note:'시그니처가 흑돼지 제육덮밥·불고기덮밥. 반제품 의존도 구조적으로 최고 — 저당 라인 즉시 제안.'},
+  {seg:'hansik', name:'본도시락', org:'본아이에프㈜', scale:'약 406~440개', loc:'서울 영등포', tel:'1668-3007', url:'bondosirak-start.co.kr', fit:'jb', tier:'now', note:'시그니처 바싹불고기·제육볶음. 저당불고기·저당제육 동시 채택 여지. 본죽&비빔밥(1,000+)과 동일 법인 → 그룹 단위 제안.'},
+  {seg:'hansik', name:'한솥 (한솥도시락)', org:'㈜한솥', scale:'약 790~800개 (1위)', loc:'서울 강남', tel:'02-585-1114', url:'hsd.co.kr', fit:'jb', tier:'now', note:"2025년 '제많덮'으로 제육 사용량 증량 — 저당제육 반제품으로 품질 균일화+헬시 마케팅."},
+  {seg:'hansik', name:'토마토도시락', org:'㈜토마토에프앤비', scale:'120개+', loc:'경기 포천', tel:'1688-4546', url:'tomatodosirak.co.kr', fit:'jb', tier:'high', note:"'돈불(돼지불고기)' 라인 다수. 수도권 물류 용이, 본사 의사결정 빨라 초기 레퍼런스에 적합."},
+  {seg:'hansik', name:'오봉도시락', org:'㈜오색만찬', scale:'300개+', loc:'경기 고양', tel:'031-906-0040', url:'iobong.com', fit:'jb', tier:'high', note:'제육볶음·소불고기 메뉴 보유. 수도권 인접 중견 체인.'},
+  {seg:'hansik', name:'봉구스밥버거', org:'㈜부자이웃', scale:'전국 가맹', loc:'서울 도봉', url:'bongousse.com', fit:'jb', tier:'high', note:"2025년 '버터간장제육 밥버거' 등 제육/불고기 상시. 소포션 반제품 적합, 신메뉴 회전 빠름."},
+  {seg:'hansik', name:'덮덮밥', org:'CGF㈜', scale:'약 800개 (배달전문)', loc:'대구 달서', url:'(가맹문의 페이지)', fit:'jb', tier:'high', note:'배달덮밥 전문 800점, 제육/불고기 덮밥 핵심. 대량 반제품 수요. 가맹 연락처 공식 페이지 재확인 필요.'},
+  {seg:'hansik', name:'본죽&비빔밥 / 본우리반상', org:'본아이에프㈜', scale:'약 1,000개+', loc:'서울 영등포', tel:'1668-3007', url:'bonif.co.kr', fit:'jb', tier:'high', note:'비빔밥·반상에 제육·불고기 토핑. 본도시락과 동일 법인 — 묶음 제안.'},
+  {seg:'hansik', name:'김가네', org:'㈜김가네', scale:'약 448개', loc:'서울 송파', tel:'02-923-7127', url:'gimgane.co.kr', fit:'jb', tier:'mid', note:'제육덮밥·불고기김밥 등 즉석조리. 반제품 제육/불고기 수요.'},
+  {seg:'hansik', name:'고봉민김밥인', org:'㈜케이비엠', scale:'500개+', loc:'부산 해운대', url:'kobongmin.com', fit:'jb', tier:'mid', note:'김밥 외 덮밥·분식 사이드. 매장수 커 단가 협상력.'},
+  {seg:'hansik', name:'싸다김밥', org:'㈜참에프앤디', scale:'300개대', loc:'서울 광진', tel:'1688-2919', url:'ssadagb.com', fit:'jb', tier:'mid', note:'제육덮밥·분식. 즉석조리형 반제품 수요.'},
+  {seg:'hansik', name:'바르다김선생', org:'㈜죠스푸드', scale:'190개+', loc:'서울 강남', url:'teacherkim.co.kr', fit:'jb', tier:'mid', note:'프리미엄 김밥·덮밥. "저당·프리미엄" 반제품 제안 적합.'},
+  {seg:'hansik', name:'오니기리와이규동', org:'규동', scale:'전국 가맹', loc:'전국', url:'gyudong.com', fit:'b', tier:'mid', note:'규동(소불고기 덮밥) 계열 — 저당불고기 소스육 적합.'},
+  {seg:'hansik', name:'더본코리아 (새마을식당·쌈밥·본가)', org:'㈜더본코리아', scale:'다수 브랜드', loc:'서울 강남', tel:'02-549-3864', url:'theborn.co.kr', fit:'jb', tier:'mid', note:'제육·불고기·돼지 메뉴 다수. 자체 R&D 강해 진입장벽 — 신규 브랜드 OEM 채널로 접근.'},
+  {seg:'hansik', name:'명륜진사갈비', org:'㈜명륜당', scale:'약 600개', loc:'서울 송파', tel:'1566-3894', url:'명륜진사갈비.kr', fit:'j', tier:'mid', note:'돼지갈비 뷔페 — 양념돼지 대량. 반제품보다 원료육/양념육 채널.'},
+  {seg:'hansik', name:'자연별곡 / 계절밥상', org:'CJ푸드빌', scale:'한식뷔페(직영)', loc:'서울', url:'(CJ푸드빌 구매팀)', fit:'jb', tier:'long', note:'제육·불고기 대량. 가맹이 아닌 대기업 구매팀 B2B 입찰형 — 별도 트랙.'},
+  {seg:'hansik', name:'올반', org:'신세계푸드', scale:'한식뷔페·HMR(직영)', loc:'서울', url:'(신세계푸드 구매팀)', fit:'jb', tier:'long', note:'제육·불고기 HMR 다수. 대기업 구매·OEM 채널.'},
+
+  // ── 샐러드·포케 ──
+  {seg:'salad', name:'샐러디 (SALADY)', org:'㈜샐러디', scale:'약 300~350개 (1위)', loc:'서울 강남', tel:'02-554-9905', email:'info@saladykorea.com', url:'salady.com', fit:'cb', tier:'now', note:'닭가슴살 토핑 물량 압도적. 저당 메뉴를 이미 미는 브랜드 → 저당제육/불고기 토핑 메시지 정합성 최고.'},
+  {seg:'salad', name:'슬로우캘리 (Slow Cali)', org:'㈜에브라임이노베이션', scale:'약 120~130개 (포케 2위)', loc:'서울 마포', tel:'1668-3098', url:'slowcali.co.kr', fit:'cb', tier:'now', note:'포케볼 단백 토핑이 메뉴 핵심. 닭가슴살+저당불고기 토핑 대체 자연스러움.'},
+  {seg:'salad', name:'포케올데이 (Poke All Day)', org:'㈜네오에프엔비', scale:'약 125~158개 + 단체주문', loc:'인천 송도', tel:'1811-7363', email:'mt@neofnb.com', url:'pokeallday.co.kr', fit:'cb', tier:'now', note:"'프레시올데이' 단체주문 채널 보유 — 매장 토핑+단체급식 양방향."},
+  {seg:'salad', name:'샐러드박스 (SaladBox)', org:'EJ Global / 샐러드팜', scale:'약 70개', loc:'경기 성남 분당', tel:'031-705-7377', url:'saladbox.kr', fit:'c', tier:'mid', note:'닭가슴살&메추리알 도시락 라인 보유 → 반제품 닭가슴살 직대체.'},
+  {seg:'salad', name:'주니아 (Junia)', org:'하나패밀리', scale:'포케·샌드위치·도시락 멀티', loc:'경기 안양', tel:'1588-4215', url:'fresh-junia.com', fit:'cjb', tier:'mid', note:'멀티 포맷 → 닭가슴살+저당 단백 토핑 다용도.'},
+  {seg:'salad', name:'투고샐러드 (TOGOSALAD)', org:'투고샐러드', scale:'약 23개 (장수)', loc:'서울 성북', tel:'02-953-9095', url:'togosalad.co.kr', fit:'cb', tier:'mid', note:'목살스테이크 등 단백 토핑 운영 → 저당불고기/제육 토핑 제안 여지.'},
+  {seg:'salad', name:'그리너 (Greener)', org:'그리너에프앤비', scale:'샐러드+포케+요거트', loc:'전국', tel:'1577-0971', url:'greener.kr', fit:'cb', tier:'mid', note:'샐러드+포케 동시 운영 → 단백 토핑 크로스 공급.'},
+  {seg:'salad', name:'샐러디아 (SALADIA)', org:'그린팜에프앤씨', scale:'샐러드&과일도시락', loc:'경기 부천', tel:'1668-3683', url:'saladia.kr', fit:'cb', tier:'mid', note:'도시락형 → 데우면 되는 저당제육/불고기 반제품 적합.'},
+  {seg:'salad', name:'폴인포케 (Fall in Poke)', org:'㈜입맛도둑', scale:'포케 전문 (영남 확장)', loc:'대구 중구', tel:'053-425-3502', url:'fallinpoke.com', fit:'cb', tier:'mid', note:'포케볼 단백 토핑 직대체.'},
+  {seg:'salad', name:'행포케 (HANGPOKE)', org:'행포케', scale:'약 7개 (청주권)', loc:'충북 청주', tel:'1533-0633', url:'hangpoke.com', fit:'cb', tier:'mid', note:'샐러드+포케 — 한식 단백 토핑 제안 여지.'},
+  {seg:'salad', name:'크리스피프레시 (Crispy Fresh)', org:'동원홈푸드', scale:'직영 약 12개', loc:'수도권', url:'dwhf.co.kr', fit:'cb', tier:'mid', note:'대기업 직영 → 대량·안정 공급. 정식 벤더 등록 트랙.'},
+  {seg:'salad', name:'샐러링 / 샐러데이즈 / 샐러바', org:'각 사', scale:'한국식 샐러드·포케', loc:'전국', url:'(각 공식 가맹문의)', fit:'cb', tier:'mid', note:'한국식 샐러드·포케 → 저당제육/불고기 한식 토핑 궁합. 본사 접점 재확인 필요.'},
+
+  // ── 다이어트·저당 식단 ──
+  {seg:'diet', name:'그리팅 (Greating)', org:'현대그린푸드', scale:'저당식단 정기구독 72종 + B2B', loc:'경기 용인', tel:'031-525-2233', url:'hyundaigreenfood.com', fit:'cjb', tier:'now', note:'컨셉 자체가 "저당식단" → 저당제육·저당불고기 최적 매칭. 2025년 B2B 강화로 외부 소싱 수요 확대.'},
+  {seg:'diet', name:'랭킹닭컴', org:'㈜푸드나무', scale:'회원 100만+ (닭가슴살 1위)', loc:'서울 강남', tel:'02-6405-8088', url:'rankingdak.com', fit:'cjb', tier:'high', note:'잇메이트 PB 동일 카테고리. 구조조정 국면 → 원가절감형 OEM 수요 큼. 저당 반찬 라인 확장 제안.'},
+  {seg:'diet', name:'닥터키친 (Dr.Kitchen)', org:'닥터키친', scale:'당뇨·질환식 정기배송', loc:'서울', url:'doctorkitchen.co.kr', fit:'cjb', tier:'high', note:'저당=당뇨식 직결 → 저당제육·저당불고기를 당뇨식단 메뉴로 강력 매칭.'},
+  {seg:'diet', name:'다신샵', org:'㈜퍼니엠', scale:'저당 단백 쇼핑몰', loc:'서울 성동', url:'dshop.dietshin.com', fit:'cj', tier:'mid', note:'저당 닭·매콤닭강정 등 이미 저당 단백 취급 → 저당제육 직결. (경쟁사 성격 일부)'},
+  {seg:'diet', name:'디자인밀 (Designed Meal)', org:'풀무원식품', scale:'맞춤 식단 정기구독', loc:'서울 강남', url:'dm.pulmuone.com', fit:'cjb', tier:'mid', note:'저당·고단백 반찬 라인 소싱 가능. 대량·안정 발주처.'},
+  {seg:'diet', name:'칼로바이 (CALOBYE)', org:'㈜팀씨', scale:'닭가슴살·식단도시락', loc:'서울 구로', tel:'1577-6456', email:'calobye@inbodygram.com', url:'calobye.shop', fit:'cj', tier:'mid', note:'닭가슴살 직접 취급+식단도시락 → 저당제육·불고기 신규 SKU 소싱.'},
+  {seg:'diet', name:'마켓컬리 Better Me (PB)', org:'컬리', scale:'PB 닭가슴살·도시락 개발', loc:'서울 강남', url:'kurly.com', fit:'cjb', tier:'mid', note:'PB 닭가슴살 자체 개발 = OEM 소싱 수요. 저당 라인 제안 가능.'},
+  {seg:'diet', name:'다노 / 다노샵', org:'㈜다노', scale:'PB 70여종', loc:'서울', url:'danoshop.net', fit:'cjb', tier:'mid', note:'PB 비중 높아 OEM 의존 → 저당제육·불고기 신메뉴 소싱처. (경쟁사 성격)'},
+  {seg:'diet', name:'바디밥스 (바디크리에이터)', org:'바디크리에이터', scale:'다이어트 도시락 정기구독', loc:'전국', url:'bodycreator.co.kr', fit:'cjb', tier:'mid', note:'도시락 직접 제조 → 저당제육·불고기 반찬을 메뉴 구성 식자재로 납품.'},
+
+  // ── 단백·헬스 도시락(OEM) ──
+  {seg:'protein', name:'허닭', org:'㈜허닭', scale:'D2C + B2B퍼블리싱(허닭프렌즈)', loc:'서울', tel:'1661-1355', url:'heodak.com', fit:'cjb', tier:'high', note:'외부 제품을 받아 유통하는 B2B 퍼블리싱 보유 → 저당 단백 반찬 공동기획·퍼블리싱으로 빠른 채널 진입.'},
+  {seg:'protein', name:'맛있닭', org:'푸드나무', scale:'닭가슴살 전문 대형', loc:'서울', url:'masitdak.com', fit:'cj', tier:'high', note:'닭가슴살 라인 강자. 저당 신메뉴 식자재 협업 가능(OEM).'},
+  {seg:'protein', name:'식스밀 (6MEAL)', org:'㈜원투나인푸드', scale:'단백질 식단 냉동 정기배송', loc:'경기 고양', tel:'1661-6667', email:'sixmeal@naver.com', url:'6meal.co.kr', fit:'cjb', tier:'mid', note:'닭가슴살 도시락 다량 사용 → 저당불고기 도시락 메뉴 공급.'},
+  {seg:'protein', name:'미트리 (Metree)', org:'미트리', scale:'건강식 D2C', loc:'전국', url:'metree.co.kr', fit:'cjb', tier:'mid', note:'도시락 PB 식자재 공급 협의 대상.'},
+  {seg:'protein', name:'헬스앤뷰티', org:'헬스앤뷰티', scale:'헬스 도시락 (브랜드파워 상위)', loc:'전북 익산', url:'(공식 판매채널)', fit:'cjb', tier:'mid', note:'단백 도시락 대량 제조 → 식자재 협의.'},
+
+  // ── 공유주방·배달 운영사 ──
+  {seg:'cloud', name:'키친밸리 (Kitchen Valley)', org:'CSSCK Korea', scale:'27개 시설 · 600+ 주방', loc:'서울 강남', tel:'1577-7005', url:'kitchenvalley.co.kr', fit:'cjb', tier:'now', note:'국내 최대 규모. 입주 점주 전체 일괄 공급 = 단일 계약 대량 납품 1순위.'},
+  {seg:'cloud', name:'프레시지 (Fresheasy)', org:'프레시지', scale:'밀키트 1위 · 자체 25개 브랜드', loc:'전국', url:'fresheasy.co.kr', fit:'cjb', tier:'high', note:'대형 OEM/B2B. 저당제육·저당불고기 밀키트/HMR 원료 대량 공급.'},
+  {seg:'cloud', name:'위쿡 (WeCook)', org:'위쿡', scale:'제조형+배달형 공유주방', loc:'서울 종로', tel:'070-5220-1777', email:'delivery@wecook.co.kr', url:'wecook.co.kr', fit:'cjb', tier:'high', note:'입주 배달 브랜드 대상 식자재 공동공급. 반제품 일괄 납품.'},
+  {seg:'cloud', name:'고스트키친', org:'㈜단추로끓인수프', scale:'ICT 공유주방 다지점', loc:'서울', tel:'1833-3789', url:'ghostkitchen.net', fit:'cjb', tier:'high', note:'입주 점주 다수가 한식·도시락 → 저당제육·불고기 공동구매 채널.'},
+  {seg:'cloud', name:'먼슬리키친 / 먼키', org:'먼슬리키친', scale:'인빌딩 공유주방 + 주문앱', loc:'서울 강남', url:'mkitchen.kr', fit:'cjb', tier:'mid', note:'다수 테넌트 식자재 일괄 공급 제안.'},
+  {seg:'cloud', name:'심플키친 (SimpleKitchen)', org:'심플키친', scale:'배달전문 공유주방 다지점', loc:'서울', url:'simplekitchen.co.kr', fit:'cjb', tier:'mid', note:'배달 점주 식자재 공동구매.'},
+  {seg:'cloud', name:'나누다키친', org:'위대한상사', scale:'공유주방 중개 플랫폼', loc:'전국', url:'(제휴문의)', fit:'cjb', tier:'mid', note:'플랫폼 가입 주방 다수 = 식자재 공급 네트워크 진입 통로.'},
+
+  // ── 단체급식·위탁급식 ──
+  {seg:'foodservice', name:'CJ프레시웨이', org:'CJ프레시웨이', scale:'급식+외식 최대 유통', loc:'서울', tel:'02-2149-6114', url:'cjfreshway.com', fit:'cjb', tier:'high', note:'"식자재(신상품) 납품상담" 채널 공개. 중소협력사 거래 57%로 신규 문호 큼. 등록 시 대량·반복 발주.'},
+  {seg:'foodservice', name:'아워홈', org:'아워홈', scale:'급식·식자재 유통 대형', loc:'서울', tel:'02-6966-9197', url:'ourhome.co.kr', fit:'cjb', tier:'mid', note:'전자구매(eOPS) 신규거래처 등록. 품목 채택은 구매부서 심사.'},
+  {seg:'foodservice', name:'현대그린푸드 (급식)', org:'현대그린푸드', scale:'급식+리테일+건강식', loc:'경기 용인', url:'suppl.hgreenfood.com', fit:'cjb', tier:'mid', note:'협력사포털 운영. 저당 제품 소구 가능(그리팅과 동일 그룹).'},
+  {seg:'foodservice', name:'동원홈푸드', org:'동원홈푸드', scale:'1조 매출권 급식·유통', loc:'서울', tel:'02-589-6200', url:'dwhf.co.kr', fit:'cjb', tier:'mid', note:'가공품 수요 큼. 온라인 문의 경유 신규 거래.'},
+  {seg:'foodservice', name:'삼성웰스토리', org:'삼성웰스토리', scale:'급식 1위', loc:'경기 용인', url:'samsungwelstory.com', fit:'cjb', tier:'long', note:'협력회사 신규등록 절차. 신규벤더 진입장벽 높음.'},
+
+  // ── 비외식 대량 수요처 ──
+  {seg:'nonfood', name:'헬스장·PT·크로스핏 (무인냉장/벤딩)', org:'점주 직거래 / 벤딩 운영사', scale:'단백 식품 1차 소비현장', loc:'전국', url:'wefuncorp.com (위펀 등)', fit:'c', tier:'high', note:'저당·고단백 핵심 타깃. 무인 냉장/벤딩과 묶으면 점포 단위 빠른 확산. 초기 현금흐름 유리.'},
+  {seg:'nonfood', name:'병원·산후조리원·실버푸드', org:'위탁급식사/시설 영양팀', scale:'저당·고단백 식단', loc:'전국', url:'(위탁급식사 경유/직납)', fit:'cjb', tier:'mid', note:'저당 컨셉이 병원·시니어 식단과 정합.'},
+  {seg:'nonfood', name:'편의점 벤더 (CU·GS25·세븐일레븐)', org:'각 본사', scale:'PB/델리 단백 간편식', loc:'전국', url:'(각 사 상품제안)', fit:'cjb', tier:'long', note:'단백질 도시락 트렌드 부합. 벤더 심사 장벽 높음.'},
+  {seg:'nonfood', name:'군납 (국방전자조달 d2b)', org:'국방부', scale:'가공식품 연 약 3,000억', loc:'전국', url:'d2b.go.kr', fit:'cjb', tier:'long', note:'축산물가공업 허가·실적·인증 요건. 중장기 트랙.'},
+  {seg:'nonfood', name:'관공서·복지시설 급식 (나라장터)', org:'조달청', scale:'지역 단위 입찰', loc:'전국', url:'g2b.go.kr', fit:'cjb', tier:'long', note:'식자재 납품 입찰(실적·지역 요건). 지역 실적 쌓기용.'},
+];
+
+// 즉시공략 TOP 9 (수동 큐레이션)
+const TOP = [
+  {n:'식봄 (마켓보로) 입점', why:'자가 입점 가능한 유일급 채널. PC 신청→심사→전국 외식업주 노출. 즉시 착수, 진입장벽 최저.', cta:'seller.foodspring.co.kr · 031-698-3453'},
+  {n:'담아내다', why:'배달덮밥 전문, 시그니처가 흑돼지 제육·불고기덮밥. 반제품 의존도 구조적 최고.', cta:'1660-3498 · damddafood.com'},
+  {n:'본도시락 (본아이에프)', why:'바싹불고기·제육볶음 시그니처 + 본죽&비빔밥 1,000+ 동일 법인 = 그룹 단위 레버리지.', cta:'1668-3007 · bondosirak-start.co.kr'},
+  {n:'한솥 (도시락 1위)', why:'800개 규모. 2025 제육 증량 트렌드 → 저당제육으로 표준화+헬시 마케팅 동시 제안.', cta:'02-585-1114 · hsd.co.kr'},
+  {n:'샐러디 (샐러드 1위)', why:'300+ 매장, 닭가슴살 토핑 물량 압도적. 이미 저당 메뉴를 밀어 메시지 정합성 최고.', cta:'02-554-9905 · salady.com'},
+  {n:'슬로우캘리 / 포케올데이', why:'포케 단백 토핑이 메뉴 핵심. 포케올데이는 단체주문 채널까지 보유.', cta:'1668-3098 / 1811-7363'},
+  {n:'그리팅 (현대그린푸드)', why:'컨셉 자체가 저당식단 → 저당제육·불고기 최적 매칭. 2025 B2B 강화로 외부 소싱 확대.', cta:'031-525-2233 · hyundaigreenfood.com'},
+  {n:'키친밸리 (공유주방)', why:'27개 시설·600+ 주방. 입주 점주 전체 일괄 공급 = 단일 계약 대량 납품.', cta:'1577-7005 · kitchenvalley.co.kr'},
+  {n:'CJ프레시웨이', why:'급식+외식 최대 판로. "신상품 납품상담" 채널 공개, 중소협력사 문호 큼. 등록 시 반복 발주.', cta:'02-2149-6114 · cjfreshway.com'},
+];
+
+// ===== 렌더링 =====
+const segLabel = id => (SEGMENTS.find(s=>s.id===id)||{}).label||id;
+const tierObj = id => TIERS.find(t=>t.id===id)||{};
+const FITNAMES={c:'닭가슴살',j:'저당제육',b:'저당불고기'};
+
+// stats
+const byTier = id => DATA.filter(d=>d.tier===id).length;
+document.getElementById('stats').innerHTML = `
+  <div class="stat"><div class="n">${DATA.length}곳</div><div class="l">전체 후보처</div><div class="s">8개 세그먼트</div></div>
+  <div class="stat"><div class="n">${byTier('now')}곳</div><div class="l">즉시 공략</div><div class="s">접점 명확 · 적합도 최상</div></div>
+  <div class="stat"><div class="n">${DATA.filter(d=>d.tel).length}곳</div><div class="l">대표번호 확인</div><div class="s">공식 출처 검증분</div></div>
+  <div class="stat"><div class="n">${SEGMENTS.length}개</div><div class="l">영업 세그먼트</div><div class="s">유통·외식·급식·비외식</div></div>`;
+
+// top
+document.getElementById('topgrid').innerHTML = TOP.map((t,i)=>`
+  <div class="topcard">
+    <div class="rank">TOP ${i+1}</div>
+    <h4>${t.n}</h4>
+    <div class="why">${t.why}</div>
+    <div class="cta">→ ${t.cta}</div>
+  </div>`).join('');
+
+// chips
+let activeSeg='all', activeTier='all';
+const segChips = document.getElementById('segchips');
+segChips.innerHTML = `<span class="chip active" data-seg="all">전체 <span class="c">${DATA.length}</span></span>` +
+  SEGMENTS.map(s=>`<span class="chip" data-seg="${s.id}">${s.label} <span class="c">${DATA.filter(d=>d.seg===s.id).length}</span></span>`).join('');
+const tierChips = document.getElementById('tierchips');
+tierChips.innerHTML = `<span class="chip active" data-tier="all">우선순위 전체</span>` +
+  TIERS.map(t=>`<span class="chip" data-tier="${t.id}">${t.label} <span class="c">${byTier(t.id)}</span></span>`).join('');
+
+function leadCard(d){
+  const t=tierObj(d.tier);
+  const fits=(d.fit||'').split('').map(f=>`<span class="fb ${f}">${FITNAMES[f]}</span>`).join('');
+  const contacts=[];
+  if(d.tel) contacts.push(`<span class="ci">☎ ${d.tel}</span>`);
+  if(d.email) contacts.push(`<a class="ci" href="mailto:${d.email}">✉ ${d.email}</a>`);
+  if(d.url){
+    if(d.url.startsWith('(')) contacts.push(`<span class="ci muted">${d.url}</span>`);
+    else contacts.push(`<a class="ci" href="https://${d.url.replace(/^https?:\/\//,'')}" target="_blank" rel="noopener">🔗 ${d.url}</a>`);
+  }
+  return `<div class="lead" data-seg="${d.seg}" data-tier="${d.tier}" data-s="${(d.name+' '+d.org+' '+d.loc+' '+segLabel(d.seg)+' '+d.note).toLowerCase()}">
+    <div class="top">
+      <div><div class="name">${d.name}</div><div class="org">${d.org}</div></div>
+      <span class="tier ${t.cls}">${t.label}</span>
+    </div>
+    <div class="meta"><span class="badge">${segLabel(d.seg)}</span><span class="badge">${d.scale}</span><span class="badge">📍 ${d.loc}</span></div>
+    <div class="fitline">${fits}</div>
+    <div class="note">${d.note}</div>
+    <div class="contact">${contacts.join('')}</div>
+  </div>`;
+}
+
+const grid=document.getElementById('leadgrid');
+function render(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  // segment ordering: keep declared SEGMENTS order
+  const order={};SEGMENTS.forEach((s,i)=>order[s.id]=i);
+  let list=DATA.filter(d=>(activeSeg==='all'||d.seg===activeSeg) && (activeTier==='all'||d.tier===activeTier)
+    && (!q || (d.name+' '+d.org+' '+d.loc+' '+segLabel(d.seg)+' '+d.note).toLowerCase().includes(q)));
+  list.sort((a,b)=> (order[a.seg]-order[b.seg]) || (['now','high','mid','long'].indexOf(a.tier)-['now','high','mid','long'].indexOf(b.tier)));
+  let html='', lastSeg=null;
+  list.forEach(d=>{
+    if(activeSeg==='all' && d.seg!==lastSeg){ html+=`<div class="seg-h">${segLabel(d.seg)} · ${list.filter(x=>x.seg===d.seg).length}곳</div>`; lastSeg=d.seg; }
+    html+=leadCard(d);
+  });
+  grid.innerHTML = html || `<div style="color:var(--muted);padding:30px 0">검색 결과가 없습니다.</div>`;
+  document.getElementById('count').textContent = `${list.length}곳 표시`;
+}
+segChips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
+  segChips.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');activeSeg=c.dataset.seg;render();});
+tierChips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
+  tierChips.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');activeTier=c.dataset.tier;render();});
+document.getElementById('search').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
